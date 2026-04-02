@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data NIK - Aryo Nur Ashifa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #111118;
+            --bg-card-hover: #1a1a25;
+            --accent: #00ff41;
+            --accent-dim: #00cc33;
+            --accent-glow: rgba(0, 255, 65, .15);
+            --text: #c0c0c0;
+            --text-bright: #ffffff;
+            --border: #1e1e2e;
+            --red: #ff3333;
+            --font-mono: "Courier New", Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .result-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 24px;
+            max-width: 1100px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .result-item-header {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-obj {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .result-row {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 4px 0;
+            border-bottom: 1px solid rgba(30, 30, 46, 0.5);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-key {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 220px;
+            flex-shrink: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .result-key::after {
+            content: ':';
+            color: var(--accent-dim);
+            margin-left: 4px;
+        }
+
+        .val-str {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-bright);
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        /* Special styling for NIKV1 (long base64 string) */
+        .val-str.long-val {
+            font-size: 12px;
+            color: var(--text);
+            opacity: 0.7;
+            word-break: break-all;
+        }
+
+        .result-media {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .result-img {
+            width: 340px;
+            max-width: 100%;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            box-shadow: 0 0 15px var(--accent-glow);
+            display: block;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            filter: grayscale(20%);
+        }
+
+        .result-img:hover {
+            transform: scale(1.01);
+            filter: grayscale(0%);
+            border-color: var(--accent-dim);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        /* New Layout Classes */
+        .result-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .main-data {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .side-data {
+            width: 320px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 16px;
+        }
+
+        .side-section-header {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--accent);
+            opacity: 0.8;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .result-content {
+                flex-direction: column;
+            }
+
+            .side-data {
+                width: 100%;
+            }
+
+            .result-row {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .result-key {
+                min-width: unset;
+            }
+
+            .result-img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="result-item">
+    <div class="result-item-header">#1 - DATA IDENTITAS</div>
+    
+    <div class="result-media">
+        <a href="https://image2url.com/r2/default/images/1775095225278-53691730-b1c3-4154-a7f4-bde1aa5e8154.png" target="_blank" rel="noopener noreferrer">
+            <img alt="Foto KTP" class="result-img" src="https://image2url.com/r2/default/images/1775095225278-53691730-b1c3-4154-a7f4-bde1aa5e8154.png">
+        </a>
+    </div>
+
+    <div class="result-content">
+        <!-- LEFT: PERSONAL DATA -->
+        <div class="main-data">
+            <div class="result-obj">
+                <div class="result-row"><span class="result-key">NKK</span><span class="val-str">3204462305050079</span></div>
+                <div class="result-row"><span class="result-key">NIK</span><span class="val-str">3204462908040001</span></div>
+                <div class="result-row"><span class="result-key">NAMA_LGKP</span><span class="val-str">ARYO NUR ASHIFA</span></div>
+                <div class="result-row"><span class="result-key">ALAMAT</span><span class="val-str">KP. SANEKE</span></div>
+                <div class="result-row"><span class="result-key">TTL</span><span class="val-str">BANDUNG - 29-AUG-04</span></div>
+                <div class="result-row"><span class="result-key">AGAMA</span><span class="val-str">ISLAM</span></div>
+                <div class="result-row"><span class="result-key">PEKERJAAN</span><span class="val-str">PELAJAR/MAHASISWA</span></div>
+                <div class="result-row"><span class="result-key">KELAMIN</span><span class="val-str">LAKI-LAKI</span></div>
+                <div class="result-row"><span class="result-key">NO_HP</span><span class="val-str">62895701072340</span></div>
+                <div class="result-row"><span class="result-key">NO_RT</span><span class="val-str">2</span></div>
+                <div class="result-row"><span class="result-key">NO_RW</span><span class="val-str">10</span></div>
+                <div class="result-row"><span class="result-key">STAT_HBKEL</span><span class="val-str">ANAK</span></div>
+                <div class="result-row"><span class="result-key">NAMA_PROP</span><span class="val-str">JAWA BARAT</span></div>
+                <div class="result-row"><span class="result-key">PDDK_AKH</span><span class="val-str">SLTP/SEDERAJAT</span></div>
+                <div class="result-row"><span class="result-key">NAMA_KAB</span><span class="val-str">KABUPATEN BANDUNG</span></div>
+                <div class="result-row"><span class="result-key">NAMA_KEC</span><span class="val-str">KUTAWARINGIN</span></div>
+                <div class="result-row"><span class="result-key">NAMA_KEL</span><span class="val-str">PAMEUNTASAN</span></div>
+                <div class="result-row"><span class="result-key">STAT_KWN</span><span class="val-str">BELUM KAWIN</span></div>
+                <div class="result-row"><span class="result-key">GOL_DARAH</span><span class="val-str">TIDAK TAHU</span></div>
+                <div class="result-row"><span class="result-key">NAMA_LGKP_AYAH</span><span class="val-str">IKHSAN SUNARYO</span></div>
+                <div class="result-row"><span class="result-key">NAMA_LGKP_IBU</span><span class="val-str">LENI MARYANI</span></div>
+                <div class="result-row"><span class="result-key">NIK_AYAH</span><span class="val-str">3204461006830004</span></div>
+                <div class="result-row"><span class="result-key">NIK_IBU</span><span class="val-str">3204466103880001</span></div>
+                <div class="result-row"><span class="result-key">KODE_POS</span><span class="val-str">40911</span></div>
+                <div class="result-row"><span class="result-key">NAMA_DUSUN</span><span class="val-str">-</span></div>
+                <div class="result-row"><span class="result-key">NOMOR_AKTA_LAHIR</span><span class="val-str">20263/DISP/2010</span></div>
+                <div class="result-row"><span class="result-key">NIKV1</span><span class="val-str long-val">aGV2MHlKa3dacTNoTlN6WVZjYkJMUVQrUzRWanBCNFc1YjhqVk44Z0xETT0=</span></div>
+            </div>
+        </div>
+
+        <!-- RIGHT: BPJS DATA -->
+        <div class="side-data">
+            <div class="side-section">
+                <div class="side-section-header">INFORMASI BPJS</div>
+                <div class="result-obj">
+                    <div class="result-row">
+                        <span class="result-key" style="min-width: 120px;">Status BPJS</span>
+                        <span class="val-str" style="color: var(--red);">NON AKTIF KARNA PREMI</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-key" style="min-width: 120px;">Jenis Peserta</span>
+                        <span class="val-str">PEKERJA MANDIRI KAB. BANDUNG</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-key" style="min-width: 120px;">Hubungan</span>
+                        <span class="val-str">ANAK</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="result-key" style="min-width: 120px;">No Kartu</span>
+                        <span class="val-str">0003604571739</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
